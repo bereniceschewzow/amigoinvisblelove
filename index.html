@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo invisible</title>
+</head>
+<body>
+<main>
+  <h1>Amigo invisible</h1>
+
+  <section id="organizador" hidden>
+    <button id="sortear">Sortear</button>
+    <p id="aviso" hidden>Mandale a cada persona su link, sin abrirlo.</p>
+    <ul id="lista"></ul>
+  </section>
+
+  <section id="participante" hidden>
+    <p id="saludo"></p>
+    <button id="ver">Ver a quién le regalo</button>
+    <p id="resultado" hidden></p>
+  </section>
+</main>
+
+<script>
+const NOMBRES = ["Bere","Pedro","Marce","Fede S","Lore","Cami","Bauti K","Fede K","Juani","Coco","Ami","Luis","Irmis","Teo","Leo","Soni","Bautista","Edu","Tesi"];
+const CLAVE = "amigo-invisible-links";
+const $ = id => document.getElementById(id);
+
+// Número al azar entre 0 y n-1, sin sesgo
+function azar(n) {
+  const a = new Uint32Array(1), tope = Math.floor(2 ** 32 / n) * n;
+  do crypto.getRandomValues(a); while (a[0] >= tope);
+  return a[0] % n;
+}
+
+// Se mezcla y cada uno le regala al siguiente (el último al primero)
+function sortear() {
+  const m = [...NOMBRES];
+  for (let i = m.length - 1; i > 0; i--) {
+    const j = azar(i + 1);
+    [m[i], m[j]] = [m[j], m[i]];
+  }
+  const regalaA = {};
+  m.forEach((p, i) => regalaA[p] = m[(i + 1) % m.length]);
+  return regalaA;
+}
+
+// El código oculta los nombres a simple vista
+function codificar(de, para) {
+  const texto = new TextEncoder().encode((de + "|" + para).padEnd(32));
+  const llave = crypto.getRandomValues(new Uint8Array(texto.length));
+  const bytes = [...llave, ...texto.map((b, i) => b ^ llave[i])];
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodificar(codigo) {
+  const bin = atob(codigo.replace(/-/g, "+").replace(/_/g, "/"));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  const n = bytes.length / 2;
+  const texto = bytes.slice(n).map((b, i) => b ^ bytes[i]);
+  return new TextDecoder().decode(texto).trim().split("|");
+}
+
+function leerGuardado() {
+  try { return JSON.parse(localStorage.getItem(CLAVE)); } catch { return null; }
+}
+
+function mostrarLinks(links) {
+  $("lista").innerHTML = "";
+  NOMBRES.forEach(nombre => {
+    const li = document.createElement("li");
+    const boton = document.createElement("button");
+    boton.textContent = "Copiar link";
+    boton.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(links[nombre]);
+        boton.textContent = "Copiado";
+      } catch {
+        prompt("Copiá el link:", links[nombre]);
+      }
+    };
+    li.append(nombre + " ", boton);
+    $("lista").append(li);
+  });
+  $("aviso").hidden = false;
+}
+
+$("sortear").onclick = () => {
+  if (leerGuardado() && !confirm("Ya hay un sorteo. Si sorteás de nuevo, los links anteriores no sirven más. ¿Seguir?")) return;
+  const base = location.href.split("#")[0];
+  const links = {};
+  for (const [de, para] of Object.entries(sortear())) links[de] = base + "#" + codificar(de, para);
+  try { localStorage.setItem(CLAVE, JSON.stringify(links)); } catch {}
+  mostrarLinks(links);
+};
+
+function iniciar() {
+  const codigo = location.hash.slice(1);
+  $("organizador").hidden = !!codigo;
+  $("participante").hidden = !codigo;
+  $("resultado").hidden = true;
+  if (!codigo) {
+    const guardado = leerGuardado();
+    if (guardado) mostrarLinks(guardado);
+    return;
+  }
+  try {
+    const [de, para] = decodificar(codigo);
+    if (!NOMBRES.includes(de) || !NOMBRES.includes(para)) throw 0;
+    $("saludo").textContent = "Hola " + de;
+    $("ver").hidden = false;
+    $("ver").onclick = () => {
+      $("resultado").textContent = "Te toca regalarle a " + para;
+      $("resultado").hidden = false;
+    };
+  } catch {
+    $("saludo").textContent = "Este link no funciona. Pedile el tuyo de nuevo a quien organizó.";
+    $("ver").hidden = true;
+  }
+}
+
+addEventListener("hashchange", iniciar);
+iniciar();
+</script>
+</body>
+</html>
