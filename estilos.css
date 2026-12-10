@@ -75,11 +75,11 @@ h2 {
 }
 
 .inicio .marco {
-    background-image: url("img/fondo-inicio.png");
+    background-image: url("img/fondo_pantallas_navidad-01.png");
 }
 
 .regalo .marco {
-    background-image: url("img/fondo-regalo.png");
+    background-image: url("img/fondo_pantallas_navidad-03.png");
 }
 
 /* ===== Index (inicio) ===== */
@@ -182,14 +182,14 @@ h2 {
     }
 
     .inicio .marco {
-        background-image: url("img/fondo-inicio-celu.png");
+        background-image: url("img/fondo_pantallas_navidad-02.png");
         align-items: flex-start;
         justify-content: center;
         text-align: center;
     }
 
     .regalo .marco {
-        background-image: url("img/fondo-regalo-celu.png");
+        background-image: url("img/fondo_pantallas_navidad-04.png");
         justify-content: flex-start;
     }
 
