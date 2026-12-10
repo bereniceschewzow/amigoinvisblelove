@@ -40,12 +40,22 @@ body {
     overflow: hidden;
 }
 
+/* El fondo va en el body: la imagen entra entera (contain) y
+   el espacio que sobra queda del color del borde */
+body {
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
 body.inicio {
     background-color: var(--borde-rojo);
+    background-image: url("fondo-pantallas-navidad-01.png");
 }
 
 body.regalo {
     background-color: var(--borde-verde);
+    background-image: url("fondo-pantallas-navidad-03.png");
 }
 
 a {
@@ -69,18 +79,9 @@ h2 {
     height: min(100vh, 56.25vw);
     width: min(100vw, 177.78dvh);
     height: min(100dvh, 56.25vw);
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
     display: flex;
 }
 
-.inicio .marco {
-    background-image: url("fondo-pantallas-navidad-01.png");
-}
-
-.regalo .marco {
-    background-image: url("fondo-pantallas-navidad-03.png");
-}
 
 /* ===== Index (inicio) ===== */
 .inicio .marco {
@@ -181,15 +182,21 @@ h2 {
         height: min(100dvh, 177.78vw);
     }
 
-    .inicio .marco {
+    body.inicio {
         background-image: url("fondo-pantallas-navidad-02.png");
+    }
+
+    body.regalo {
+        background-image: url("fondo-pantallas-navidad-04.png");
+    }
+
+    .inicio .marco {
         align-items: flex-start;
         justify-content: center;
         text-align: center;
     }
 
     .regalo .marco {
-        background-image: url("fondo-pantallas-navidad-04.png");
         justify-content: flex-start;
     }
 
