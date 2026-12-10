@@ -1,25 +1,28 @@
 /* =========================================================
    AMIGO INVISIBLE - estilos
-   Cómo funciona lo responsive:
-   - .marco es la "tarjeta" con la imagen de fondo. Siempre
-     mantiene la proporción de la imagen (16:9 en compu,
-     9:16 en celu), así el árbol y los regalos nunca se cortan.
-   - Si la pantalla tiene otra proporción, el espacio que sobra
-     se rellena con el mismo color del borde de la imagen.
-   - Los tamaños de letra usan "cqw" (% del ancho del marco),
-     así todo crece y se achica junto con la imagen.
+   --w y --h = tamaño de la imagen de fondo en pantalla.
+   --u = 1% del ancho de la imagen, --v = 1% del alto.
+   Todo se mide con eso, así el texto queda siempre en el mismo
+   lugar sobre la imagen, en cualquier pantalla.
    ========================================================= */
 
-/* ===== Colores ===== */
 :root {
     --rojo: #93231f;
     --verde: #3d5c33;
     --crema: #feeed4;
     --borde-rojo: #94261d;
     --borde-verde: #3a592f;
+
+    /* compu: imagen 16:9 */
+    --w: min(100vw, 177.78vh);
+    --h: min(100vh, 56.25vw);
+    --u: calc(var(--w) / 100);
+    --v: calc(var(--h) / 100);
+    /* espacio que sobra alrededor de la imagen */
+    --sobra-x: calc((100vw - var(--w)) / 2);
+    --sobra-y: calc((100vh - var(--h)) / 2);
 }
 
-/* ===== Base ===== */
 * {
     margin: 0;
     padding: 0;
@@ -32,30 +35,20 @@ body {
 }
 
 body {
+    position: relative;
     font-family: "Poppins", sans-serif;
     color: var(--rojo);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     overflow: hidden;
-}
-
-/* El fondo va en el body: la imagen entra entera (contain) y
-   el espacio que sobra queda del color del borde */
-body {
+    display: flex;
+    flex-direction: column;
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
 }
 
-body.inicio {
-    background-color: var(--borde-rojo);
-    background-image: url("fondo-pantallas-navidad-01.png");
-}
-
-body.regalo {
-    background-color: var(--borde-verde);
-    background-image: url("fondo-pantallas-navidad-03.png");
+/* el marco ya no hace falta: si está, no molesta */
+.marco {
+    display: contents;
 }
 
 a {
@@ -63,66 +56,57 @@ a {
     text-decoration: none;
 }
 
-/* League Script es muy finita: este borde la engrosa como en el diseño */
+/* League Script es muy finita: esto la engrosa como en el diseño */
 .antetitulo,
 h1,
 h2 {
     -webkit-text-stroke: 0.02em currentColor;
 }
 
-/* ===== Marco (compu: 16:9) ===== */
-.marco {
-    position: relative;
-    container-type: size;
-    /* lo más grande posible sin salirse de la pantalla */
-    width: min(100vw, 177.78vh);
-    height: min(100vh, 56.25vw);
-    width: min(100vw, 177.78dvh);
-    height: min(100dvh, 56.25vw);
-    display: flex;
-}
-
-
-/* ===== Index (inicio) ===== */
-.inicio .marco {
-    align-items: center;
+/* ===== INDEX ===== */
+body.inicio {
+    background-color: var(--borde-rojo);
+    background-image: url("fondo-pantallas-navidad-01.png");
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding-left: calc(var(--sobra-x) + 6 * var(--u));
 }
 
 .inicio .contenido {
-    width: 52cqw;
-    margin-left: 4.5cqw;
+    width: calc(52 * var(--u));
 }
 
 .inicio .antetitulo {
     font-family: "League Script", cursive;
-    font-size: 2.3cqw;
+    font-size: calc(2.3 * var(--u));
 }
 
 .inicio h1 {
     font-family: "League Script", cursive;
     font-weight: 400;
-    font-size: 6.5cqw;
+    font-size: calc(6.5 * var(--u));
     color: var(--verde);
     line-height: 1.3;
 }
 
 .inicio .instruccion {
-    font-size: 1.9cqw;
-    margin: 1.5cqw 0 2.5cqw;
+    font-size: calc(1.9 * var(--u));
+    margin: calc(1.5 * var(--u)) 0 calc(2.5 * var(--u));
 }
 
 .inicio nav ul {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9cqw 2.2cqw;
-    max-width: 44cqw;
+    gap: calc(0.9 * var(--u)) calc(2.2 * var(--u));
+    max-width: calc(44 * var(--u));
 }
 
 .inicio nav a {
     font-weight: 300;
     font-style: italic;
-    font-size: 1.9cqw;
+    font-size: calc(1.9 * var(--u));
     transition: color 0.2s;
 }
 
@@ -130,41 +114,44 @@ h2 {
     color: var(--verde);
 }
 
-/* ===== Página de cada persona ===== */
-.regalo .marco {
-    flex-direction: column;
+/* ===== PÁGINA DE CADA PERSONA ===== */
+body.regalo {
+    background-color: var(--borde-verde);
+    background-image: url("fondo-pantallas-navidad-03.png");
     justify-content: center;
     align-items: center;
     text-align: center;
 }
 
 .regalo .contenido {
-    padding-top: 6cqh;
+    padding-top: calc(6 * var(--v));
 }
 
 .regalo h1 {
     font-family: "League Script", cursive;
     font-weight: 400;
-    font-size: 5.5cqw;
+    font-size: calc(5.5 * var(--u));
     line-height: 1.4;
 }
 
 .regalo p {
-    font-size: 1.7cqw;
+    font-size: calc(1.7 * var(--u));
 }
 
 .regalo h2 {
     font-family: "League Script", cursive;
     font-weight: 400;
-    font-size: 9cqw;
+    font-size: calc(9 * var(--u));
     color: var(--verde);
     line-height: 1.5;
 }
 
 .regalo footer {
     position: absolute;
-    bottom: 3cqh;
-    font-size: max(0.9cqw, 11px);
+    left: 0;
+    right: 0;
+    bottom: calc(var(--sobra-y) + 3 * var(--v));
+    font-size: max(calc(0.9 * var(--u)), 11px);
     font-weight: 300;
     color: var(--crema);
 }
@@ -173,82 +160,76 @@ h2 {
     text-decoration: underline;
 }
 
-/* ===== Celular / pantalla vertical (9:16) ===== */
+/* ===== CELULAR (pantalla vertical, imagen 9:16) ===== */
 @media (orientation: portrait) {
-    .marco {
-        width: min(100vw, 56.25vh);
-        height: min(100vh, 177.78vw);
-        width: min(100vw, 56.25dvh);
-        height: min(100dvh, 177.78vw);
-    }
-
-    body.inicio {
-        background-image: url("fondo-pantallas-navidad-02.png");
-    }
-
-    body.regalo {
-        background-image: url("fondo-pantallas-navidad-04.png");
-    }
-
-    .inicio .marco {
-        align-items: flex-start;
-        justify-content: center;
-        text-align: center;
-    }
-
-    .regalo .marco {
-        justify-content: flex-start;
+    :root {
+        --w: min(100vw, 56.25vh);
+        --h: min(100vh, 177.78vw);
     }
 
     /* index */
+    body.inicio {
+        background-image: url("fondo-pantallas-navidad-02.png");
+        justify-content: flex-start;
+        align-items: center;
+        text-align: center;
+        padding-left: 0;
+        padding-top: calc(var(--sobra-y) + 4 * var(--v));
+    }
+
     .inicio .contenido {
-        width: 88cqw;
-        margin: 0;
-        padding-top: 3cqh;
+        width: calc(88 * var(--u));
     }
 
     .inicio .antetitulo {
-        font-size: 4.6cqw;
+        font-size: calc(4.6 * var(--u));
     }
 
     .inicio h1 {
-        font-size: 12cqw;
+        font-size: calc(12 * var(--u));
     }
 
     .inicio .instruccion {
-        font-size: 3.9cqw;
-        margin: 2cqw 0 4cqw;
+        font-size: calc(3.9 * var(--u));
+        margin: calc(1 * var(--u)) 0 calc(4 * var(--u));
     }
 
     .inicio nav ul {
-        max-width: none;
+        max-width: calc(88 * var(--u));
+        margin: 0 auto;
         justify-content: center;
-        gap: 2.5cqw 5cqw;
+        gap: calc(2.5 * var(--u)) calc(5 * var(--u));
     }
 
     .inicio nav a {
-        font-size: 3.6cqw;
+        font-size: calc(3.6 * var(--u));
     }
 
     /* página de cada persona */
+    body.regalo {
+        background-image: url("fondo-pantallas-navidad-04.png");
+        justify-content: flex-start;
+        padding-top: calc(var(--sobra-y) + 27 * var(--v));
+    }
+
     .regalo .contenido {
-        padding-top: 27cqh;
+        padding-top: 0;
     }
 
     .regalo h1 {
-        font-size: 13cqw;
+        font-size: calc(13 * var(--u));
     }
 
     .regalo p {
-        font-size: 4cqw;
+        font-size: calc(4 * var(--u));
     }
 
     .regalo h2 {
-        font-size: 22cqw;
+        font-size: calc(22 * var(--u));
     }
 
     .regalo footer {
-        bottom: 1.5cqh;
-        font-size: 3.4cqw;
+        bottom: calc(var(--sobra-y) + 1.5 * var(--v));
+        font-size: calc(3.4 * var(--u));
     }
 }
