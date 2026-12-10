@@ -1,0 +1,247 @@
+/* =========================================================
+   AMIGO INVISIBLE - estilos
+   Cómo funciona lo responsive:
+   - .marco es la "tarjeta" con la imagen de fondo. Siempre
+     mantiene la proporción de la imagen (16:9 en compu,
+     9:16 en celu), así el árbol y los regalos nunca se cortan.
+   - Si la pantalla tiene otra proporción, el espacio que sobra
+     se rellena con el mismo color del borde de la imagen.
+   - Los tamaños de letra usan "cqw" (% del ancho del marco),
+     así todo crece y se achica junto con la imagen.
+   ========================================================= */
+
+/* ===== Colores ===== */
+:root {
+    --rojo: #93231f;
+    --verde: #3d5c33;
+    --crema: #feeed4;
+    --borde-rojo: #94261d;
+    --borde-verde: #3a592f;
+}
+
+/* ===== Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    color: var(--rojo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+body.inicio {
+    background-color: var(--borde-rojo);
+}
+
+body.regalo {
+    background-color: var(--borde-verde);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* League Script es muy finita: este borde la engrosa como en el diseño */
+.antetitulo,
+h1,
+h2 {
+    -webkit-text-stroke: 0.02em currentColor;
+}
+
+/* ===== Marco (compu: 16:9) ===== */
+.marco {
+    position: relative;
+    container-type: size;
+    /* lo más grande posible sin salirse de la pantalla */
+    width: min(100vw, 177.78vh);
+    height: min(100vh, 56.25vw);
+    width: min(100vw, 177.78dvh);
+    height: min(100dvh, 56.25vw);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    display: flex;
+}
+
+.inicio .marco {
+    background-image: url("img/fondo-inicio.png");
+}
+
+.regalo .marco {
+    background-image: url("img/fondo-regalo.png");
+}
+
+/* ===== Index (inicio) ===== */
+.inicio .marco {
+    align-items: center;
+}
+
+.inicio .contenido {
+    width: 52cqw;
+    margin-left: 6.5cqw;
+}
+
+.inicio .antetitulo {
+    font-family: "League Script", cursive;
+    font-size: 2.3cqw;
+}
+
+.inicio h1 {
+    font-family: "League Script", cursive;
+    font-weight: 400;
+    font-size: 6.5cqw;
+    color: var(--verde);
+    line-height: 1.3;
+}
+
+.inicio .instruccion {
+    font-size: 1.9cqw;
+    margin: 1.5cqw 0 2.5cqw;
+}
+
+.inicio nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9cqw 2.2cqw;
+    max-width: 44cqw;
+}
+
+.inicio nav a {
+    font-weight: 300;
+    font-style: italic;
+    font-size: 1.9cqw;
+    transition: color 0.2s;
+}
+
+.inicio nav a:hover {
+    color: var(--verde);
+}
+
+/* ===== Página de cada persona ===== */
+.regalo .marco {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.regalo .contenido {
+    padding-top: 6cqh;
+}
+
+.regalo h1 {
+    font-family: "League Script", cursive;
+    font-weight: 400;
+    font-size: 5.5cqw;
+    line-height: 1.4;
+}
+
+.regalo p {
+    font-size: 1.7cqw;
+}
+
+.regalo h2 {
+    font-family: "League Script", cursive;
+    font-weight: 400;
+    font-size: 9cqw;
+    color: var(--verde);
+    line-height: 1.5;
+}
+
+.regalo footer {
+    position: absolute;
+    bottom: 3cqh;
+    font-size: max(0.9cqw, 11px);
+    font-weight: 300;
+    color: var(--crema);
+}
+
+.regalo footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Celular / pantalla vertical (9:16) ===== */
+@media (orientation: portrait) {
+    .marco {
+        width: min(100vw, 56.25vh);
+        height: min(100vh, 177.78vw);
+        width: min(100vw, 56.25dvh);
+        height: min(100dvh, 177.78vw);
+    }
+
+    .inicio .marco {
+        background-image: url("img/fondo-inicio-celu.png");
+        align-items: flex-start;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .regalo .marco {
+        background-image: url("img/fondo-regalo-celu.png");
+        justify-content: flex-start;
+    }
+
+    /* index */
+    .inicio .contenido {
+        width: 88cqw;
+        margin: 0;
+        padding-top: 6cqh;
+    }
+
+    .inicio .antetitulo {
+        font-size: 4.6cqw;
+    }
+
+    .inicio h1 {
+        font-size: 12cqw;
+    }
+
+    .inicio .instruccion {
+        font-size: 3.9cqw;
+        margin: 2cqw 0 4cqw;
+    }
+
+    .inicio nav ul {
+        max-width: none;
+        justify-content: center;
+        gap: 2.5cqw 5cqw;
+    }
+
+    .inicio nav a {
+        font-size: 3.6cqw;
+    }
+
+    /* página de cada persona */
+    .regalo .contenido {
+        padding-top: 27cqh;
+    }
+
+    .regalo h1 {
+        font-size: 13cqw;
+    }
+
+    .regalo p {
+        font-size: 4cqw;
+    }
+
+    .regalo h2 {
+        font-size: 22cqw;
+    }
+
+    .regalo footer {
+        bottom: 1.5cqh;
+        font-size: 3.4cqw;
+    }
+}
