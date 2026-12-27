@@ -1,24 +1,22 @@
 /* =========================================================
-   AMIGO INVISIBLE - estilos
-   --w y --h = tamaño de la imagen de fondo en pantalla.
+   AMIGO INVISIBLE - Año Nuevo 2027 (index)
+   Todo el diseño (título, fuegos artificiales) va en la imagen
+   de fondo. Acá solo se posiciona la lista de nombres.
+
    --u = 1% del ancho de la imagen, --v = 1% del alto.
-   Todo se mide con eso, así el texto queda siempre en el mismo
-   lugar sobre la imagen, en cualquier pantalla.
+   Todo se mide con eso, así los nombres quedan siempre en el
+   mismo lugar sobre la imagen, en cualquier pantalla.
    ========================================================= */
 
 :root {
-    --rojo: #93231f;
-    --verde: #3d5c33;
-    --crema: #feeed4;
-    --borde-rojo: #94261d;
-    --borde-verde: #3a592f;
+    --texto: #ffffd8;
+    --azul: #2840b8;   /* mismo azul del fondo, rellena lo que sobra */
 
     /* compu: imagen 16:9 */
     --w: min(100vw, 177.78vh);
     --h: min(100vh, 56.25vw);
     --u: calc(var(--w) / 100);
     --v: calc(var(--h) / 100);
-    /* espacio que sobra alrededor de la imagen */
     --sobra-x: calc((100vw - var(--w)) / 2);
     --sobra-y: calc((100vh - var(--h)) / 2);
 }
@@ -36,19 +34,15 @@ body {
 
 body {
     position: relative;
-    font-family: "Poppins", sans-serif;
-    color: var(--rojo);
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 300;
+    color: var(--texto);
+    background-color: var(--azul);
+    background-image: url("fondo-ano-nuevo-01.png");
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
-}
-
-/* el marco ya no hace falta: si está, no molesta */
-.marco {
-    display: contents;
 }
 
 a {
@@ -56,180 +50,80 @@ a {
     text-decoration: none;
 }
 
-/* League Script es muy finita: esto la engrosa como en el diseño */
-.antetitulo,
-h1,
-h2 {
-    -webkit-text-stroke: 0.02em currentColor;
-}
-
-/* ===== INDEX ===== */
-body.inicio {
-    background-color: var(--borde-rojo);
-    background-image: url("fondo-pantallas-navidad-01.png");
-    justify-content: center;
-    align-items: flex-start;
-    text-align: left;
-    padding-left: calc(var(--sobra-x) + 6 * var(--u));
-}
-
+/* ===== Lista de nombres (compu) ===== */
 .inicio .contenido {
-    width: calc(52 * var(--u));
-}
-
-.inicio .antetitulo {
-    font-family: "League Script", cursive;
-    font-size: calc(2.3 * var(--u));
-}
-
-.inicio h1 {
-    font-family: "League Script", cursive;
-    font-weight: 400;
-    font-size: calc(6.5 * var(--u));
-    color: var(--verde);
-    line-height: 1.3;
-}
-
-.inicio .instruccion {
-    font-size: calc(1.9 * var(--u));
-    margin: calc(1.5 * var(--u)) 0 calc(2.5 * var(--u));
+    position: absolute;
+    top: calc(var(--sobra-y) + 78.75 * var(--v));
+    left: calc(var(--sobra-x) + 51.8 * var(--u));
+    width: calc(90 * var(--u));
+    transform: translateX(-50%);
 }
 
 .inicio nav ul {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: calc(0.9 * var(--u)) calc(2.2 * var(--u));
-    max-width: calc(44 * var(--u));
+    justify-content: center;
+    column-gap: calc(1.9 * var(--u));
+    row-gap: 0;
+}
+
+/* li "desaparece" para que cada nombre sea un item de la lista flex */
+.inicio nav li {
+    display: contents;
 }
 
 .inicio nav a {
-    font-weight: 300;
-    font-style: italic;
-    font-size: calc(1.9 * var(--u));
-    transition: color 0.2s;
+    font-size: calc(2.25 * var(--u));
+    line-height: calc(2.656 * var(--u));
+    transition: opacity 0.2s;
 }
 
 .inicio nav a:hover {
-    color: var(--verde);
+    opacity: 0.7;
 }
 
-/* ===== PÁGINA DE CADA PERSONA ===== */
-body.regalo {
-    background-color: var(--borde-verde);
-    background-image: url("fondo-pantallas-navidad-03.png");
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+/* Cortes de renglón (compu): 6 / 5 / 4 nombres */
+.inicio nav li:nth-child(6)::after,
+.inicio nav li:nth-child(11)::after {
+    content: "";
+    flex-basis: 100%;
 }
 
-.regalo .contenido {
-    padding-top: calc(6 * var(--v));
-}
-
-.regalo h1 {
-    font-family: "League Script", cursive;
-    font-weight: 400;
-    font-size: calc(5.5 * var(--u));
-    line-height: 1.4;
-}
-
-.regalo p {
-    font-size: calc(1.7 * var(--u));
-}
-
-.regalo h2 {
-    font-family: "League Script", cursive;
-    font-weight: 400;
-    font-size: calc(9 * var(--u));
-    color: var(--verde);
-    line-height: 1.5;
-}
-
-.regalo footer {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: calc(var(--sobra-y) + 3 * var(--v));
-    font-size: max(calc(0.9 * var(--u)), 11px);
-    font-weight: 300;
-    color: var(--crema);
-}
-
-.regalo footer a:hover {
-    text-decoration: underline;
-}
-
-/* ===== CELULAR (pantalla vertical, imagen 9:16) ===== */
+/* ===== Celular (pantalla vertical, imagen 9:16) ===== */
 @media (orientation: portrait) {
     :root {
         --w: min(100vw, 56.25vh);
         --h: min(100vh, 177.78vw);
     }
 
-    /* index */
-    body.inicio {
-        background-image: url("fondo-pantallas-navidad-02.png");
-        justify-content: flex-start;
-        align-items: center;
-        text-align: center;
-        padding-left: 0;
-        padding-top: calc(var(--sobra-y) + 4 * var(--v));
+    body {
+        background-image: url("fondo-ano-nuevo-02.png");
     }
 
     .inicio .contenido {
-        width: calc(88 * var(--u));
-    }
-
-    .inicio .antetitulo {
-        font-size: calc(4.6 * var(--u));
-    }
-
-    .inicio h1 {
-        font-size: calc(12 * var(--u));
-    }
-
-    .inicio .instruccion {
-        font-size: calc(3.9 * var(--u));
-        margin: calc(1 * var(--u)) 0 calc(4 * var(--u));
+        top: calc(var(--sobra-y) + 59.5 * var(--v));
+        left: calc(var(--sobra-x) + 47.9 * var(--u));
     }
 
     .inicio nav ul {
-        max-width: calc(88 * var(--u));
-        margin: 0 auto;
-        justify-content: center;
-        gap: calc(2.5 * var(--u)) calc(5 * var(--u));
+        column-gap: calc(3.3 * var(--u));
     }
 
     .inicio nav a {
-        font-size: calc(3.6 * var(--u));
+        font-size: calc(4.5 * var(--u));
+        line-height: calc(5.34 * var(--u));
     }
 
-    /* página de cada persona */
-    body.regalo {
-        background-image: url("fondo-pantallas-navidad-04.png");
-        justify-content: flex-start;
-        padding-top: calc(var(--sobra-y) + 27 * var(--v));
+    /* Cortes de renglón (celu): 4 / 4 / 3 / 4 nombres */
+    .inicio nav li:nth-child(6)::after {
+        content: none;
     }
 
-    .regalo .contenido {
-        padding-top: 0;
-    }
-
-    .regalo h1 {
-        font-size: calc(13 * var(--u));
-    }
-
-    .regalo p {
-        font-size: calc(4 * var(--u));
-    }
-
-    .regalo h2 {
-        font-size: calc(22 * var(--u));
-    }
-
-    .regalo footer {
-        bottom: calc(var(--sobra-y) + 1.5 * var(--v));
-        font-size: calc(3.4 * var(--u));
+    .inicio nav li:nth-child(4)::after,
+    .inicio nav li:nth-child(8)::after,
+    .inicio nav li:nth-child(11)::after {
+        content: "";
+        flex-basis: 100%;
     }
 }
