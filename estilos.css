@@ -1,7 +1,9 @@
 /* =========================================================
-   AMIGO INVISIBLE - Año Nuevo 2027 (index)
-   Todo el diseño (título, fuegos artificiales) va en la imagen
-   de fondo. Acá solo se posiciona la lista de nombres.
+   AMIGO INVISIBLE - Año Nuevo 2027
+   Todo el diseño (títulos, fuegos artificiales, copas) va en la
+   imagen de fondo. Acá solo se posiciona el texto que cambia:
+   la lista de nombres (index) y el saludo + el nombre sorteado
+   (página de cada persona).
 
    --u = 1% del ancho de la imagen, --v = 1% del alto.
    Todo se mide con eso, así los nombres quedan siempre en el
@@ -10,7 +12,8 @@
 
 :root {
     --texto: #ffffd8;
-    --azul: #2840b8;   /* mismo azul del fondo, rellena lo que sobra */
+    --azul: #2840b8;   /* index: mismo azul del fondo, rellena lo que sobra */
+    --coral: #f06967;  /* persona: mismo coral del fondo */
 
     /* compu: imagen 16:9 */
     --w: min(100vw, 177.78vh);
@@ -38,11 +41,19 @@ body {
     font-family: "Montserrat", sans-serif;
     font-weight: 300;
     color: var(--texto);
-    background-color: var(--azul);
-    background-image: url("fondo-ano-nuevo-01.png");
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
+}
+
+body.inicio {
+    background-color: var(--azul);
+    background-image: url("fondo-ano-nuevo-01.png");
+}
+
+body.regalo {
+    background-color: var(--coral);
+    background-image: url("fondo-ano-nuevo-03.png");
 }
 
 a {
@@ -90,6 +101,61 @@ a {
     flex-basis: 100%;
 }
 
+/* ===== Página de cada persona (compu) ===== */
+.regalo .contenido {
+    position: absolute;
+    top: calc(var(--sobra-y) + 42.87 * var(--v));
+    left: calc(var(--sobra-x) + 48.4 * var(--u));
+    width: calc(40 * var(--u));
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.regalo h1,
+.regalo h2 {
+    white-space: nowrap;
+    margin: 0 auto;
+}
+
+.regalo h1 {
+    max-width: calc(28 * var(--u));
+    font-size: calc(4.48 * var(--u));
+    line-height: calc(3.45 * var(--u));
+    font-style: italic;
+    font-weight: 600;
+    position: relative;
+    left: calc(0.26 * var(--u));
+}
+
+.regalo p {
+    font-size: calc(2.19 * var(--u));
+    line-height: calc(4.51 * var(--u));
+    font-weight: 300;
+    position: relative;
+    left: calc(-0.26 * var(--u));
+}
+
+.regalo h2 {
+    max-width: calc(36 * var(--u));
+    font-size: calc(8.03 * var(--u));
+    line-height: calc(10 * var(--u));
+    font-weight: 700;
+}
+
+.regalo footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--sobra-y) + 2.5 * var(--v));
+    text-align: center;
+    font-size: max(calc(1.1 * var(--u)), 11px);
+    opacity: 0.8;
+}
+
+.regalo footer a:hover {
+    text-decoration: underline;
+}
+
 /* ===== Celular (pantalla vertical, imagen 9:16) ===== */
 @media (orientation: portrait) {
     :root {
@@ -97,8 +163,12 @@ a {
         --h: min(100vh, 177.78vw);
     }
 
-    body {
+    body.inicio {
         background-image: url("fondo-ano-nuevo-02.png");
+    }
+
+    body.regalo {
+        background-image: url("fondo-ano-nuevo-04.png");
     }
 
     .inicio .contenido {
@@ -125,5 +195,36 @@ a {
     .inicio nav li:nth-child(11)::after {
         content: "";
         flex-basis: 100%;
+    }
+
+    /* página de cada persona (celu) */
+    .regalo .contenido {
+        top: calc(var(--sobra-y) + 47.35 * var(--v));
+        left: calc(var(--sobra-x) + 49.4 * var(--u));
+        width: calc(90 * var(--u));
+    }
+
+    .regalo h1 {
+        max-width: calc(66 * var(--u));
+        font-size: calc(9.96 * var(--u));
+        line-height: calc(15.24 * var(--u));
+        left: calc(0.32 * var(--u));
+    }
+
+    .regalo p {
+        font-size: calc(6.9 * var(--u));
+        line-height: calc(12.54 * var(--u));
+        left: calc(0.28 * var(--u));
+    }
+
+    .regalo h2 {
+        max-width: calc(88 * var(--u));
+        font-size: calc(25.4 * var(--u));
+        line-height: calc(30 * var(--u));
+    }
+
+    .regalo footer {
+        bottom: calc(var(--sobra-y) + 2 * var(--v));
+        font-size: calc(3.3 * var(--u));
     }
 }
